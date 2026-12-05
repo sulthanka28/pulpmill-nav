@@ -1,0 +1,12 @@
+/* alert.js — SOS, alarm, dan notifikasi darurat */
+function ovl(h,c){const o=$("ov");o.className="on "+(c||"");o.innerHTML=h;const k=$("okb");if(k)k.onclick=()=>{o.className="";stopBeep()};}
+let bi=null;function beep(){stopBeep();try{const A=new(window.AudioContext||window.webkitAudioContext)();const f=()=>{[880,660].forEach((fr,i)=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=fr;g.gain.value=.15;o.connect(g);g.connect(A.destination);o.start(A.currentTime+i*.25);o.stop(A.currentTime+i*.25+.22)})};f();bi=setInterval(f,1000)}catch(e){}}
+function stopBeep(){clearInterval(bi);bi=null}
+function trigger(id,ty){const u=U.find(x=>x.id===id),c=CTR(u);S.hz={u,type:ty,c,r:150};S.dest={k:"evac"};S.arr=false;const tt=`${t(ty)} · ${u.n}`;S.log.unshift(new Date().toLocaleTimeString()+" — "+tt);
+$("bn").className="bn on";$("bn").textContent="⚠ "+tt+" — "+t("ev2");
+ovl(`<div style="font-size:60px">${ty==="fire"?"🔥":ty==="gas"?"☣️":"💥"}</div><h2>${t("ev2")}</h2><h3 style="font-size:26px;margin:0">${tt}</h3><ul style="padding-left:20px">${T[S.lang].a[ty].map(x=>`<li>${x}</li>`).join("")}</ul><button class="bt gn" style="width:100%;min-height:56px;font-size:22px" id="okb">${t("ev")}</button>`);beep();
+try{if(navigator.vibrate)navigator.vibrate([400,150,400,150,400]);if(Notification.permission==="granted")new Notification("⚠ "+tt,{body:t("ev2")})}catch(e){}
+S.tab="nav";panel();tickNow()}
+function clearHz(){S.hz=null;S.dest=null;$("bn").className="bn";stopBeep();$("ov").className="";panel();tickNow()}
+function sosAsk(){ovl(`<h2>SOS</h2><p style="font-size:19px">${t("sosQ")}</p><div class="rw"><button class="bt" id="sx">${t("cx")}</button><button class="sosb" id="ss" style="min-height:56px">${t("send")}</button></div>`,"sos");$("sx").onclick=()=>{$("ov").className=""};$("ss").onclick=()=>{const z=zone(),gp=S.g0&&S.g0.last?` GPS ${S.g0.last[0].toFixed(5)}, ${S.g0.last[1].toFixed(5)}`:"";S.log.unshift(new Date().toLocaleTimeString()+` — SOS · ${t("zone")}: ${z} (x${Math.round(S.pos[0])}, y${Math.round(S.pos[1])})${gp}`);if(navigator.vibrate)navigator.vibrate(300);
+ovl(`<h2>✓ SOS</h2><p style="font-size:19px">${t("sosOk")}</p><div class="cr">${t("loc")}: <b>${z}</b><br>x ${Math.round(S.pos[0])} m · y ${Math.round(S.pos[1])} m${gp}</div><a class="bt pr" style="display:block;text-align:center;line-height:46px;text-decoration:none;margin-bottom:8px" href="tel:+62215550100">📞 ${t("cd")}</a><button class="bt" style="width:100%" id="okb">${t("ok")}</button>`,"sos");panel()}}

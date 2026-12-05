@@ -1,0 +1,13 @@
+/* data.js — Data unit, titik jalan, gerbang, titik kumpul */
+const U=[
+{id:"WY",n:"Woodyard",c:[60,80,220,160],d:"D1",ty:"w",ds:["Penerimaan, pengupasan kulit, dan chipping kayu.","Wood receiving, debarking and chipping."],hz:["traffic","mech","dust","noise","fire"],pp:["helmet","vest","boots","ear","gloves"],ph:"+62 21 5550 101"},
+{id:"DG",n:"Digester",c:[360,100,140,110],d:"D2",ty:"d",ds:["Memasak chip kayu dengan white liquor jadi pulp.","Cooking wood chips with white liquor into pulp."],hz:["hot","steam","chem","gas"],pp:["helmet","glasses","gloves","boots","gas"],ph:"+62 21 5550 102"},
+{id:"BP",n:"Bleaching Plant",c:[560,100,170,120],d:"D3",ty:"b",ds:["Pemutihan pulp dengan ClO₂ dan peroksida.","Pulp bleaching with ClO₂ and peroxide."],hz:["chem","gas","wet"],pp:["suit","glasses","mask","gloves","boots","gas"],ph:"+62 21 5550 103"},
+{id:"CR",n:"Chemical Recovery",c:[360,330,200,150],d:"D4",ty:"r",ds:["Boiler recovery dan recovery bahan kimia pemasak.","Recovery boiler and cooking chemical recovery."],hz:["hot","expl","gas","steam","noise"],pp:["helmet","glasses","boots","ear","gas"],ph:"+62 21 5550 104"},
+{id:"PM",n:"Paper Machine",c:[700,330,380,130],d:"D5",ty:"p",ds:["Pembentukan, pengepresan, dan pengeringan kertas.","Forming, pressing and drying of paper."],hz:["mech","hot","noise","wet","steam"],pp:["helmet","ear","glasses","boots"],ph:"+62 21 5550 105"},
+{id:"WW",n:"WWTP",c:[700,590,200,120],d:"D6",ty:"u",ds:["Pengolahan air limbah (clarifier & aerasi).","Effluent treatment (clarifiers & aeration)."],hz:["gas","wet","chem"],pp:["boots","gloves","glasses","gas","vest"],ph:"+62 21 5550 106"},
+{id:"AD",n:"Admin & Clinic",c:[190,540,100,80],d:"D7",ty:"a",ds:["Kantor, registrasi tamu, dan klinik K3.","Offices, visitor registration and OHS clinic."],hz:["traffic"],pp:["vest"],ph:"+62 21 5550 118"}];
+const ND={G1:[40,760],G2:[1190,500],AP1:[90,540],AP2:[680,630],AP3:[1180,600],A1:[170,270],A2:[310,270],A2b:[430,270],A3:[620,270],A4:[1130,270],B1:[170,500],B1b:[230,500],B2:[310,500],B2b:[430,500],B3:[620,500],B3b:[860,500],B4:[1130,500],C1:[170,760],C2:[310,760],C3:[620,760],C3b:[800,760],C4:[1130,760],D1:[170,240],D2:[430,210],D3:[645,220],D4:[430,480],D5:[860,460],D6:[800,710],D7:[230,540]};
+const CH=[["A1","A2","A2b","A3","A4"],["B1","B1b","B2","B2b","B3","B3b","B4"],["C1","C2","C3","C3b","C4"],["A1","B1","C1"],["A2","B2","C2"],["A3","B3","C3"],["A4","B4","C4"],["G1","C1"],["G2","B4"],["AP1","B1"],["AP2","B3"],["AP3","B4"],["D1","A1"],["D2","A2b"],["D3","A3"],["D4","B2b"],["D5","B3b"],["D6","C3b"],["D7","B1b"]];
+const E=[];CH.forEach(c=>{for(let i=0;i<c.length-1;i++)E.push([c[i],c[i+1]])});
+const AP=["AP1","AP2","AP3"],GT=["G1","G2"],CTR=u=>[u.c[0]+u.c[2]/2,u.c[1]+u.c[3]/2];
